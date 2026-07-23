@@ -3,39 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آلة حاسبة بسيطة</title>
+    <title>الرئيسية - موقع الآلة الحاسبة</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="calculator">
-        <!-- شاشة العرض -->
-        <input type="text" class="calculator-screen" id="screen" disabled />
+    <!-- شريط التنقل العلوي -->
+    <nav class="navbar">
+        <div class="logo">موقعي</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">الرئيسية</a></li>
+            <li><a href="about.html">من نحن</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+            <li><a href="login.html">تسجيل الدخول</a></li>
+        </ul>
+    </nav>
 
-        <!-- الأزرار -->
-        <div class="calculator-keys">
-            <button type="button" class="operator" onclick="appendCharacter('/')">÷</button>
-            <button type="button" class="operator" onclick="appendCharacter('*')">×</button>
-            <button type="button" class="operator" onclick="appendCharacter('-')">-</button>
-            <button type="button" class="operator" onclick="appendCharacter('+')">+</button>
+    <!-- محتوى الصفحة الرئيسية -->
+    <div class="main-container">
+        <h1>مرحباً بك في موقع الآلة الحاسبة الذكية</h1>
+        <p>استخدم الآلة الحاسبة أدناه لتنفيذ عملياتك الحسابية بسهولة:</p>
 
-            <button type="button" onclick="appendCharacter('7')">7</button>
-            <button type="button" onclick="appendCharacter('8')">8</button>
-            <button type="button" onclick="appendCharacter('9')">9</button>
+        <!-- الآلة الحاسبة -->
+        <div class="calculator">
+            <input type="text" id="display" readonly>
+            <div class="buttons">
+                <button onclick="clearDisplay()" class="operator">C</button>
+                <button onclick="deleteLast()" class="operator">DEL</button>
+                <button onclick="appendValue('/')" class="operator">÷</button>
+                <button onclick="appendValue('*')" class="operator">×</button>
 
-            <button type="button" onclick="appendCharacter('4')">4</button>
-            <button type="button" onclick="appendCharacter('5')">5</button>
-            <button type="button" onclick="appendCharacter('6')">6</button>
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button onclick="appendValue('-')" class="operator">-</button>
 
-            <button type="button" onclick="appendCharacter('1')">1</button>
-            <button type="button" onclick="appendCharacter('2')">2</button>
-            <button type="button" onclick="appendCharacter('3')">3</button>
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button onclick="appendValue('+')" class="operator">+</button>
 
-            <button type="button" onclick="appendCharacter('0')">0</button>
-            <button type="button" onclick="appendCharacter('.')">.</button>
-            <button type="button" class="all-clear" onclick="clearScreen()">C</button>
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>
+                <button onclick="calculateResult()" class="equal">=</button>
 
-            <button type="button" class="equal-sign" onclick="calculateResult()">=</button>
+                <button onclick="appendValue('0')" class="zero">0</button>
+                <button onclick="appendValue('.')">.</button>
+            </div>
         </div>
     </div>
 
